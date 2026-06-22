@@ -99,9 +99,9 @@ function Payment({ token, user }) {
           }
         },
         prefill: {
-          name: user?.name || '',
-          email: user?.email || '',
-          contact: user?.phone || ''
+          ...(user?.name && { name: user.name }),
+          ...(user?.email && { email: user.email }),
+          ...(user?.phone && { contact: user.phone })
         },
         theme: {
           color: '#667eea'
@@ -173,11 +173,9 @@ function Payment({ token, user }) {
 
       <div className="card" style={{ maxWidth: '600px', margin: '20px auto' }}>
         <h3>Test Card Details</h3>
-        <p style={{ color: '#6b7280', marginBottom: '10px' }}>Use these test credentials in Razorpay test mode:</p>
         <ul style={{ color: '#4b5563', lineHeight: '1.8' }}>
-          <li><strong>Card Number:</strong> 4111 1111 1111 1111</li>
-          <li><strong>Expiry:</strong> Any future date</li>
-          <li><strong>CVV:</strong> Any 3 digits</li>
+          <li><strong>Netbanking:</strong> Select any bank (e.g., ICICI) and click "Success" in the simulator</li>
+          <li><em>(Note: Test cards are currently disabled on this Razorpay account due to international blocks)</em></li>
         </ul>
       </div>
     </div>

@@ -11,7 +11,7 @@ const razorpay = new Razorpay({
 export const createRazorpayOrder = async (amount, currency, receipt) => {
   try {
     const options = {
-      amount: amount * 100, // Convert to smallest currency unit (paise for INR)
+      amount: Math.round(amount * 100), // Convert to smallest currency unit (paise for INR)
       currency: currency || 'INR',
       receipt: receipt
     };

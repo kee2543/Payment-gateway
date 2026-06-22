@@ -1,6 +1,5 @@
-# Environment variable files
+# Ignore ALL env files in all subfolders
 .env
 *.env
-.env.local
-.env.production
-.env.development
+**/.env
+**/*.env

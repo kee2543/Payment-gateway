@@ -23,6 +23,7 @@ export const createOrder = async (req, res) => {
       razorpayOrder = await createRazorpayOrder(amount, currency, receipt);
     } catch (error) {
       // Fallback for testing without valid Razorpay keys
+      console.error('Razorpay Error:', error);
       console.warn('⚠️  Razorpay not configured. Using mock order for testing.');
       razorpayOrder = {
         id: `order_test_${Date.now()}`,
