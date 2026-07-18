@@ -398,6 +398,34 @@ npm install
 - **Database:** MongoDB Atlas
 - **Environment:** Use production Razorpay keys
 
+### 🐳 Docker Deployment
+
+The project includes a multi-stage Dockerfile that can be used to build and run any of the services.
+
+**1. Build the images:**
+```bash
+docker build --build-arg SERVICE=api-gateway -t payment-gateway-api .
+docker build --build-arg SERVICE=order-service -t payment-gateway-order .
+docker build --build-arg SERVICE=payment-service -t payment-gateway-payment .
+docker build --build-arg SERVICE=client -t payment-gateway-client .
+```
+
+**2. Run the services:**
+Make sure you have your `.env` files created for each service before running.
+```bash
+# API Gateway
+docker run --rm -p 5000:5000 --env-file api-gateway/.env payment-gateway-api
+
+# Order Service
+docker run --rm -p 3001:3001 --env-file order-service/.env payment-gateway-order
+
+# Payment Service
+docker run --rm -p 3002:3002 --env-file payment-service/.env payment-gateway-payment
+
+# Client
+docker run --rm -p 5173:5173 --env-file client/.env payment-gateway-client
+```
+
 ---
 
 ## 📧 Support
