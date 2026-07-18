@@ -26,14 +26,6 @@ EXPOSE 5000 3001 3002 5173
 
 CMD ["sh", "-c", "if [ \"$SERVICE\" = \"client\" ]; then npm run dev -- --host; else npm start; fi"]
 
-# Build examples:
-# docker build --build-arg SERVICE=api-gateway -t payment-gateway-api .
-# docker build --build-arg SERVICE=order-service -t payment-gateway-order .
-# docker build --build-arg SERVICE=payment-service -t payment-gateway-payment .
-# docker build --build-arg SERVICE=client -t payment-gateway-client .
-
-# Run examples:
-# docker run --rm -p 5000:5000 --env-file api-gateway/.env payment-gateway-api
-# docker run --rm -p 3001:3001 --env-file order-service/.env payment-gateway-order
-# docker run --rm -p 3002:3002 --env-file payment-service/.env payment-gateway-payment
-# docker run --rm -p 5173:5173 --env-file client/.env payment-gateway-client
+# This multi-stage Dockerfile is used by docker-compose.yml to build all services.
+# To run the entire stack, use:
+# docker-compose up --build

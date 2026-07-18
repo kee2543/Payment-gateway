@@ -400,31 +400,24 @@ npm install
 
 ### 🐳 Docker Deployment
 
-The project includes a multi-stage Dockerfile that can be used to build and run any of the services.
+The project includes a `docker-compose.yml` file to easily run the entire microservices stack (including MongoDB) with a single command.
 
-**1. Build the images:**
+**1. Create your `.env` files:**
+Make sure you have your `.env` files created for each service as described in the Quick Start section.
+
+**2. Start all services:**
 ```bash
-docker build --build-arg SERVICE=api-gateway -t payment-gateway-api .
-docker build --build-arg SERVICE=order-service -t payment-gateway-order .
-docker build --build-arg SERVICE=payment-service -t payment-gateway-payment .
-docker build --build-arg SERVICE=client -t payment-gateway-client .
+docker-compose up --build
 ```
 
-**2. Run the services:**
-Make sure you have your `.env` files created for each service before running.
-```bash
-# API Gateway
-docker run --rm -p 5000:5000 --env-file api-gateway/.env payment-gateway-api
+This will automatically:
+- Start a MongoDB container.
+- Build and run the `api-gateway` (Port 5000).
+- Build and run the `order-service` (Port 3001).
+- Build and run the `payment-service` (Port 3002).
+- Build and run the `client` (Port 5173).
 
-# Order Service
-docker run --rm -p 3001:3001 --env-file order-service/.env payment-gateway-order
-
-# Payment Service
-docker run --rm -p 3002:3002 --env-file payment-service/.env payment-gateway-payment
-
-# Client
-docker run --rm -p 5173:5173 --env-file client/.env payment-gateway-client
-```
+You can then access the application at **http://localhost:5173**.
 
 ---
 

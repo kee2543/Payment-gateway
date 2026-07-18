@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build:
+      context: .
+      args:
+        - SERVICE=api-gateway
+    ports:
+      - "5000:5000"
+    env_file:
+      - api-gateway/.env
+    environment:
+      - ORDER_SERVICE_URL=http://order-service:3001
+      - PAYMENT_SERVICE_URL=http://payment-service:3002
+      - MONGODB_URI=mongodb://mongodb:27017/payment-gateway
+    depends_on:
+      - mongodb
+
+  order-service:
+    build:
+      context: .
+      args:
+        - SERVICE=order-service
+    ports:
+      - "3001:3001"
+    env_file:
+      - order-service/.env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/payment-orders
+    depends_on:
+      - mongodb
+
+  payment-service:
+    build:
+      context: .
+      args:
+        - SERVICE=payment-service
+    ports:
+      - "3002:3002"
+    env_file:
+      - payment-service/.env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/payment-payments
+    depends_on:
+      - mongodb
+
+  client:
+    build:
+      context: .
+      args:
+        - SERVICE=client
+    ports:
+      - "5173:5173"
+    env_file:
+      - client/.env
+    depends_on:
+      - api-gateway
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
